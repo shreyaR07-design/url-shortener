@@ -1,83 +1,147 @@
-URL Shortener
+# URL Shortener
 
-A simple URL Shortener built using Node.js and Express.js. It converts long URLs into short, easy-to-share links.
+A URL Shortener backend built using Node.js and Express.js. It converts long URLs into short, shareable links and supports link management, redirection, and click tracking.
 
-Features
+## Features
 
 - Generate unique 6-character short codes.
-- Convert long URLs into short URLs.
+- Create short URLs from long URLs.
+- Support custom aliases for short links.
 - Redirect users to the original URL.
-- Store shortened URLs.
-- Track the number of clicks.
-- View all generated short URLs.
-- Handle invalid or missing short codes.
+- View all shortened URLs.
+- Update existing shortened URLs.
+- Delete shortened URLs.
+- Track the number of clicks on each link.
+- Store URL details in a JSON file.
+- Validate URLs and handle invalid requests.
+- Prevent duplicate custom aliases.
+- Log incoming HTTP requests, response status codes, and response times.
 
-Technologies Used
+## Technologies Used
 
 - Node.js
 - Express.js
 - JavaScript
-- JSON for data storage
+- JSON file storage
 
-Project Structure
+## Project Structure
 
+```text
 URL-SHORTENER/
 │
 ├── node_modules/
+├── routes/
+│   └── links.js
+├── links-data.js
 ├── links.json
 ├── package.json
 ├── package-lock.json
 ├── server.js
 ├── .gitignore
 └── README.md
+```
 
-Installation and Setup
+## Installation and Setup
 
 1. Clone or download this repository.
 2. Open the project folder in VS Code.
 3. Install dependencies:
 
+```bash
 npm install
+```
 
 4. Start the server:
 
+```bash
 node server.js
+```
 
-5. Open your browser:
+5. The server runs at:
 
+```text
 http://localhost:3000
+```
 
-API Endpoints
+## API Endpoints
 
-Method| Endpoint| Description
-POST| "/api/links"| Create a short URL
-GET| "/api/links"| View all shortened URLs
-GET| "/:code"| Redirect to original URL
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/links` | Create a short URL |
+| GET | `/api/links` | View all shortened URLs |
+| GET | `/api/links/:code` | Get a link by its code |
+| PUT | `/api/links/:code` | Update an existing link |
+| DELETE | `/api/links/:code` | Delete a shortened link |
+| GET | `/:code` | Redirect to the original URL |
 
-Create a Short URL
+## Create a Short URL
 
-POST "/api/links"
+**POST** `/api/links`
 
 Request body:
 
+```json
+{
+  "url": "https://www.google.com"
+}
+```
+
+You can also provide a custom alias:
+
+```json
+{
+  "url": "https://www.google.com",
+  "alias": "my-google"
+}
+```
+
+## View All URLs
+
+**GET** `/api/links`
+
+Returns the list of shortened URLs and their details.
+
+## Update a Short URL
+
+**PUT** `/api/links/:code`
+
+Example request body:
+
+```json
 {
   "url": "https://www.youtube.com/"
 }
+```
 
-View All URLs
+## Delete a Short URL
 
-GET "/api/links"
+**DELETE** `/api/links/:code`
 
-Redirect
+Deletes the selected shortened URL.
 
-Open a generated short URL:
+## Redirect
 
+Open a generated short URL in your browser:
+
+```text
 http://localhost:3000/your-code
+```
 
-Testing
+The user will be redirected to the original URL.
 
-The API can be tested using Thunder Client or Postman.
+## Request Logging
 
-Author
+The application includes logging middleware that records:
 
-Developed as a URL Shortener project using Node.js and Express.js.
+- HTTP request method
+- Requested endpoint
+- Response status code
+- Response time in milliseconds
+
+## Testing
+
+The API can be tested using PowerShell, Thunder Client, or Postman.
+
+## Author
+
+Developed as a backend URL Shortener project using Node.js and Express.js.

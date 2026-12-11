@@ -1,5 +1,12 @@
 [
   {
+    "code": "my-google",
+    "originalUrl": "https://www.google.com/",
+    "shortUrl": "http://localhost:3000/my-google",
+    "clicks": 0,
+    "createdAt": "2026-12-11T14:46:17.988Z"
+  },
+  {
     "code": "gau85f",
     "originalUrl": "https://github.com/",
     "shortUrl": "http://localhost:3000/gau85f",
@@ -31,7 +38,7 @@
     "code": "41wvh1",
     "originalUrl": "https://www.youtube.com/",
     "shortUrl": "http://localhost:3000/41wvh1",
-    "clicks": 3,
+    "clicks": 7,
     "createdAt": "2026-12-03T23:34:12.685Z"
   }
 ]
